@@ -1,13 +1,11 @@
-const Footer = () => {
+import { ArrowUp } from "lucide-react";
+import { profile } from "@/data/portfolio";
+
+export default function Footer() {
   return (
-    <footer className="w-full bg-background border-t border-border py-8 text-center">
-      <div className="max-w-7xl mx-auto px-6">
-        <p className="text-muted-foreground font-mono text-sm">
-          &copy; {new Date().getFullYear()} Vamsidhar Muppagowni. Built with React & Three.js.
-        </p>
-      </div>
+    <footer className="site-container site-footer">
+      <span>{profile.name}</span>
+      <a className="text-link" href="#top">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
     </footer>
   );
-};
-
-export default Footer;
+}

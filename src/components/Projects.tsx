@@ -1,93 +1,46 @@
-import { FiGithub, FiExternalLink, FiFolder } from "react-icons/fi";
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { Link } from "react-router-dom";
+import { projects } from "@/data/portfolio";
 
-const projectsData = [
-  {
-    title: "Edge-Based V2X Protocol",
-    desc: "Designed a vehicular communication protocol leveraging Edge and Fog computing.",
-    tech: ["Python", "Edge Computing", "IoT"],
-    github: "#"
-  },
-  {
-    title: "ShopsBuzz",
-    desc: "A MERN stack application mapping local shops to an e-commerce platform.",
-    tech: ["MongoDB", "Express", "React", "Node.js"],
-    github: "#"
-  },
-  {
-    title: "STM32F4 Soil Monitoring",
-    desc: "Embedded system to monitor soil moisture using STM32F4 microcontrollers.",
-    tech: ["C", "STM32", "Hardware"],
-    github: "#"
-  },
-  {
-    title: "Food Preparation Time Prediction",
-    desc: "Machine learning model to predict food preparation times for restaurants.",
-    tech: ["Python", "Scikit-Learn", "Pandas"],
-    github: "#"
-  },
-  {
-    title: "Traffic Management System",
-    desc: "A computer vision based traffic density management system.",
-    tech: ["Python", "OpenCV", "YOLO"],
-    github: "#"
-  },
-  {
-    title: "Crash Detection Using Dashcam",
-    desc: "AI system to detect vehicular crashes automatically from dashcam footage.",
-    tech: ["Python", "TensorFlow", "Computer Vision"],
-    github: "#"
-  }
-];
-
-const Projects = () => {
+export default function Projects() {
   return (
-    <section id="projects" className="py-24 bg-background">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="mb-12">
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-            More Projects
-          </h2>
-          <p className="text-muted-foreground max-w-2xl text-lg">
-            A deeper dive into the technical solutions I've built.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projectsData.map((project, idx) => (
-            <div 
-              key={idx} 
-              className="bento-card flex flex-col justify-between h-full group cursor-pointer"
-            >
-              <div>
-                <div className="flex justify-between items-center mb-6">
-                  <div className="text-blue-500">
-                    <FiFolder size={32} />
-                  </div>
-                  <div className="flex gap-3 text-muted-foreground group-hover:text-foreground transition-colors">
-                    <a href={project.github} className="hover:text-blue-500"><FiGithub size={20} /></a>
-                    <a href="#" className="hover:text-blue-500"><FiExternalLink size={20} /></a>
-                  </div>
-                </div>
-                
-                <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-blue-500 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  {project.desc}
-                </p>
-              </div>
-              
-              <ul className="flex flex-wrap gap-3 mt-auto font-mono text-xs text-muted-foreground">
-                {project.tech.map(t => (
-                  <li key={t}>{t}</li>
-                ))}
+    <section id="projects" className="site-container page-section" aria-labelledby="projects-title">
+      <div className="section-heading">
+        <h2 id="projects-title">Selected projects</h2>
+      </div>
+      <div className="project-list">
+        {projects.map((project, index) => (
+          <article key={project.id} className="project-row" aria-labelledby={`project-${project.id}`}>
+            <figure className={`project-visual project-visual-${project.id}`}>
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+              />
+              <figcaption>{project.visualLabel}</figcaption>
+            </figure>
+            <div className="project-copy">
+              <p className="eyebrow">{project.field}</p>
+              <h3 id={`project-${project.id}`}>{project.title}</h3>
+              <p className="project-description">{project.description}</p>
+              <ul className="tech-list" aria-label="Technologies">
+                {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
               </ul>
+              <div className="action-row project-actions">
+                {project.caseStudy && (
+                  <Link className="text-link" to={project.caseStudy}>
+                    Read case study <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                )}
+                <a className="text-link" href={project.github} aria-label={`${project.title} on GitHub`}>
+                  <Github size={17} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </div>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   );
-};
-
-export default Projects;
+}

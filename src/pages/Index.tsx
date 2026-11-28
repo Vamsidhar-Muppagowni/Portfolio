@@ -1,21 +1,21 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import BentoGrid from "@/components/BentoGrid";
-import Projects from "@/components/Projects";
+import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar";
+import Projects from "@/components/Projects";
 
-const Index = () => {
+export default function Index() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <Navbar />
-      <Hero />
-      <BentoGrid />
-      <Projects />
-      <Contact />
+    <div className="portfolio" id="top">
+      <Navbar home />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <Projects />
+        <About />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
-};
-
-export default Index;
+}

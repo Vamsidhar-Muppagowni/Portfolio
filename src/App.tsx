@@ -1,31 +1,40 @@
-import { ThemeProvider } from "next-themes";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import ContactDetails from "./pages/ContactDetails";
+import { useLayoutEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import Index from "@/pages/Index";
+import NotFound from "@/pages/NotFound";
+import V2XCaseStudy from "@/pages/V2XCaseStudy";
+import ContactDetails from "@/pages/ContactDetails";
+import { profile, v2xProject } from "@/data/portfolio";
+import "./portfolio.css";
 
-const queryClient = new QueryClient();
+function PortfolioRoutes() {
+  const { pathname, hash } = useLocation();
 
-const App = () => (
-  <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/contactdetails" element={<ContactDetails />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
-  </ThemeProvider>
-);
+  useLayoutEffect(() => {
+    const pageTitle = pathname === v2xProject.caseStudy ? v2xProject.title : "Portfolio";
+    document.title = `${profile.name} | ${pageTitle}`;
 
-export default App;
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [pathname, hash]);
+
+  return (
+    <Routes>
+      <Route path="/" element={<Index />} />
+      <Route path={v2xProject.caseStudy} element={<V2XCaseStudy />} />
+      <Route path="/contactdetails" element={<ContactDetails />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <PortfolioRoutes />
+    </BrowserRouter>
+  );
+}
